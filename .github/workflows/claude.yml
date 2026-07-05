@@ -30,6 +30,10 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Yeni kart icin dev'i temel al (ek dosyalar burada durur; PR yorumlarinda dokunulmaz)
+        if: github.event_name == 'issues' || (github.event_name == 'issue_comment' && !github.event.issue.pull_request)
+        run: git fetch --depth=1 origin dev && git checkout dev
+
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
         with:
